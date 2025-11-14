@@ -1,0 +1,71 @@
+version: '3.8'
+
+services:
+  # Development configuration with hot reload and debugging
+  eeg-acquisition:
+    build:
+      context: ./services/eeg_acquisition
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./services/eeg_acquisition:/app
+      - /app/__pycache__
+    environment:
+      - PYTHONPATH=/app
+      - DEBUG=1
+
+  preprocessing:
+    build:
+      context: ./services/preprocessing
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./services/preprocessing:/app
+      - /app/__pycache__
+    environment:
+      - PYTHONPATH=/app
+      - DEBUG=1
+
+  neural-extractor:
+    build:
+      context: ./services/neural_extractor
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./services/neural_extractor:/app
+      - /app/__pycache__
+    environment:
+      - PYTHONPATH=/app
+      - DEBUG=1
+
+  symbolic-reasoning:
+    build:
+      context: ./services/symbolic_reasoning
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./services/symbolic_reasoning:/app
+      - /app/__pycache__
+    environment:
+      - PYTHONPATH=/app
+      - DEBUG=1
+
+  api-gateway:
+    build:
+      context: ./services/api_gateway
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./services/api_gateway:/app
+      - /app/__pycache__
+    environment:
+      - PYTHONPATH=/app
+      - DEBUG=1
+      - RELOAD=1
+
+  frontend:
+    build:
+      context: ./frontend/dashboard
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./frontend/dashboard:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+      - NEXT_PUBLIC_API_URL=http://localhost:8000

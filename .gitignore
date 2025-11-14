@@ -137,3 +137,82 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch
+*.pth
+*.pt
+*.ckpt
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Data directories
+data/raw_eeg/*
+data/processed/*
+data/knowledge_graph/*
+!data/raw_eeg/.gitkeep
+!data/processed/.gitkeep
+!data/knowledge_graph/.gitkeep
+
+# Model directories
+models/neural/*
+models/symbolic/*
+!models/neural/.gitkeep
+!models/symbolic/.gitkeep
+
+# Docker
+.dockerignore
+
+# Kubernetes secrets
+*.secret
+*.key
+*.crt
+*.pem
+
+# Monitoring data
+prometheus_data/
+grafana_data/
+
+# Database data
+postgres_data/
+neo4j_data/
+redis_data/
